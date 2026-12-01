@@ -1,0 +1,161 @@
+main: pl.mintcore.logincore.LoginCore
+name: MintCore
+version: "261123-1524-SNAPSHOT"
+api-version: "1.21.11"
+author: MINTCORE
+description: Logowanie, paczka zasobów, nagrody Discord i ochrona MINTCORE
+depend: [FancyNpcs, ProtocolLib]
+softdepend: [AuthMe, LuckPerms, Vault, PlaceholderAPI, FancyNpcMovementsAddon, WorldGuard, WorldEdit, FastAsyncWorldEdit, Multiverse-Core]
+permissions:
+  mintcore.reload:
+    description: Przeładowuje konfigurację MintCore
+    default: op
+  mintcore.ac.alerts:
+    description: Otrzymuje alerty antycheata MintCore
+    default: op
+  mintcore.dcreward.use:
+    description: Otwiera menu nagrody Discord
+    default: true
+  mintcore.dcreward.reload:
+    description: Przeładowuje integrację nagród Discord
+    default: op
+  mintcore.dcreward.give:
+    description: Dodaje oczekującą nagrodę Discord graczowi
+    default: op
+  mintcore.customitems.use:
+    description: Otwiera menu custom itemów MintCore
+    default: true
+  mintcore.customitems.give:
+    description: Daje graczowi custom itemy MintCore
+    default: op
+  mintcore.bot:
+    description: Zarządza botem NPC MintCore
+    default: op
+  mintcore.ibr:
+    description: Zarządza generatorem eventu Infinity Backrooms
+    default: op
+  mintcore.bossbar:
+    description: Zarządza bossbarami MintCore
+    default: op
+  mintcore.servertp:
+    description: Używa komend teleportacji między światami
+    default: op
+  mintcore.setwartosc:
+    description: Ustawia bazową wartość trzymanego przedmiotu
+    default: op
+  mintcore.dailyparkour:
+    description: Ustawia bloki nagrody daily parkour
+    default: op
+  mintcore.npcrepel:
+    description: Ustawia lub usuwa odpychanie od wskazanego NPC
+    default: op
+  mintcore.szafka.admin:
+    description: Otwiera menu wydawania petów
+    default: op
+  mintcore.give-sejf:
+    description: Daje przedmiot do stawiania sejfów
+    default: op
+  szafka.use:
+    description: Otwiera garderobę petów i kostiumów
+    default: true
+  sellwand.give:
+    description: Daje sellwand graczowi
+    default: op
+  czek.alert:
+    description: Otrzymuje alerty o wykrytych kopiach czeków
+    default: op
+  mintcore.sektory:
+    description: Zarządza sektorami MintCore
+    default: op
+  mintcore.disaster:
+    description: Uruchamia katastrofy MintCore i odtwarza zmieniony teren
+    default: op
+  sektory.admin:
+    description: Zarządza sektorami przez komendę /sektory
+    default: op
+  mintcore.all:
+    description: Daje dostęp do wszystkich komend MintCore
+    default: op
+    children:
+      mintcore.reload: true
+      mintcore.ac.alerts: true
+      mintcore.dcreward.use: true
+      mintcore.dcreward.reload: true
+      mintcore.dcreward.give: true
+      mintcore.customitems.use: true
+      mintcore.customitems.give: true
+      mintcore.bot: true
+      mintcore.ibr: true
+      mintcore.bossbar: true
+      mintcore.servertp: true
+      mintcore.setwartosc: true
+      mintcore.dailyparkour: true
+      mintcore.npcrepel: true
+      mintcore.szafka.admin: true
+      mintcore.give-sejf: true
+      sellwand.give: true
+      czek.alert: true
+      mintcore.sektory: true
+      mintcore.disaster: true
+      sektory.admin: true
+      tabcomplete.all: true
+  mintcore.*:
+    description: Daje pełny dostęp do systemu komend MintCore
+    default: op
+    children:
+      mintcore.all: true
+  tabcomplete.all:
+    description: Widzi pełne podpowiedzi wszystkich komend
+    default: op
+commands:
+  server:
+    description: Teleportuje do skonfigurowanego świata
+    usage: /server <nazwa>
+  sell:
+    description: Otwiera skup itemów
+    aliases: [sprzedaj]
+    usage: /sell
+  kosz:
+    description: Otwiera kosz do wyrzucenia itemów
+    aliases: [wyrzuc]
+    usage: /kosz
+  setwartosc:
+    description: Ustawia wartość trzymanego przedmiotu
+    usage: /setwartosc <liczba>
+  give-sellwand:
+    description: Daje sellwand graczowi
+    usage: /give-sellwand [gracz]
+  give-sejf:
+    description: Daje przedmiot do stawiania sejfu
+    permission: mintcore.give-sejf
+    usage: /give-sejf
+  czek:
+    description: Tworzy czek o podanej wartości
+    usage: /czek <kwota>
+  mintcore:
+    description: Zarządza pluginem MintCore
+    usage: /mintcore npcrepel [usun] | /mintcore dailyparkour <setblock|removeblock> | /mintcore sektory <spawn|setrozmiar|setworldborder|tp|status|reset> | /mintcore ibr region <wand|create|edit|remove|list> | /mintcore ibr <wand|saven|setrho|setblindregion|...> | /mintcore reload
+  mintcore-disaster:
+    description: Uruchamia katastrofę przy graczu lub odtwarza zmienione bloki
+    permission: mintcore.disaster
+    usage: /mintcore-disaster <katastrofa> <nick> | /mintcore-disaster restore
+  sektory:
+    description: Zarządza sektorami MintCore
+    usage: /sektory generate <seed> <rozmiar-sektora> <worldborder> | /sektory <tp|status|reset>
+  rtp:
+    description: Losowo teleportuje do jednego z wygenerowanych sektorów
+    aliases: [losowyteleport]
+    usage: /rtp
+  nagroda:
+    description: Otwiera menu nagrody Discord
+    aliases: [nagrody, reward, rewards]
+    usage: /nagroda
+  mintszafka:
+    description: Otwiera menu wydawania petów MintCore
+    permission: mintcore.szafka.admin
+    usage: /mintszafka [give]
+  szafa:
+    description: Otwiera garderobę petów i kostiumów
+    aliases: [szafka, garderoba]
+    permission: szafka.use
+    usage: /szafa
