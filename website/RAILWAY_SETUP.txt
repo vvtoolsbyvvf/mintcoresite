@@ -1,0 +1,53 @@
+MINTCORE — GITHUB + RAILWAY
+
+This deployment runs the dashboard and PHP relay together on Railway. GitHub
+stores the source code; Railway builds and hosts it. GitHub Pages is not used.
+
+1. Push the project to a GitHub repository. Keep it private if you plan to put
+   credentials in bridge-config.php. Anyone with access to that repository can
+   read those values.
+2. In Railway, create a project from that GitHub repository and deploy it.
+   The repository-root Dockerfile starts the PHP web server on Railway's PORT.
+3. Add a Railway volume mounted at /data.
+4. Set these Railway service variables. Keep their values out of the GitHub
+   repository:
+
+   MINTCORE_BRIDGE_SECRET
+   MINTCORE_DASHBOARD_PASSWORD
+   MINTCORE_SECOND_FACTOR_PASSWORD
+   MINTCORE_DISCORD_CLIENT_ID
+   MINTCORE_DISCORD_CLIENT_SECRET
+   MINTCORE_DISCORD_REDIRECT_URI
+
+   Use unique secrets and set the second-factor password to at least 24
+   characters. The volume at /data is detected automatically.
+5. Generate a public HTTPS domain for the Railway service. Open the domain to
+   see the MintCore dashboard. Set MINTCORE_DISCORD_REDIRECT_URI to:
+
+   https://mintcoresite-production.up.railway.app/bridge.php?action=discord-callback
+
+   In Discord Developer Portal > OAuth2 > General, add that exact URI to
+   Redirects (replace the domain only if you use a custom Railway domain).
+   Use the application's Client ID and Client Secret for the
+   matching Railway variables. The dashboard requests identify and
+   guilds.members.read; no bot token or installation link is needed.
+   Access is restricted to guild 1510345407539187762 and role
+   1577359317546565774. After entering both dashboard passwords, click
+   “ZALOGUJ PRZEZ DISCORD”.
+6. In GemHost, edit plugins/MintCore/config.yml. Keep web-console.enabled true
+   and set:
+
+   relay:
+     enabled: true
+     url: "https://YOUR-RAILWAY-DOMAIN/bridge.php"
+     secret: "THE SAME VALUE AS MINTCORE_BRIDGE_SECRET"
+
+   The plugin also accepts the matching value from the Minecraft server's
+   MINTCORE_RELAY_SECRET environment variable. Keep this secret out of the
+   source repository and distributable JAR. Replace the example domain and
+   secret only in the private server configuration or environment. Save the
+   file, then fully stop and start the Purpur server from the GemHost panel.
+
+The Railway domain serves both the HTML dashboard and bridge.php, so browser
+requests stay on the same origin. The router blocks direct requests to PHP
+configuration files and relay storage. Keep the Railway variables private.
