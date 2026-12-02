@@ -1,15 +1,7 @@
 FROM php:8.3-cli
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends unzip \
-    && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /app
-
-COPY MintCore-Website-Railway.zip /tmp/mintcore-site.zip
-RUN unzip -q /tmp/mintcore-site.zip -d /tmp/mintcore-site \
-    && cp -a /tmp/mintcore-site/website/. /app/ \
-    && rm -rf /tmp/mintcore-site /tmp/mintcore-site.zip
+COPY website/ /app/
 
 ENV PORT=8080
 
